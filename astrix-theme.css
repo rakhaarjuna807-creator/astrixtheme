@@ -1,0 +1,830 @@
+/* ============================================================
+   AstrixHosting Theme for Pterodactyl Panel v1.12.1
+   Style: Dark Slate + Cyan Glow (matching astrixhosting.com)
+   Method: CSS-only injection — NO build/yarn required
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root {
+  --astrix-bg:        #0f172a;
+  --astrix-bg2:       #0d1526;
+  --astrix-surface:   rgba(15, 23, 42, 0.75);
+  --astrix-border:    rgba(255, 255, 255, 0.08);
+  --astrix-cyan:      #54DAF4;
+  --astrix-cyan2:     #19BEFF;
+  --astrix-blue:      #2563eb;
+  --astrix-indigo:    #4f46e5;
+  --astrix-text:      #f1f5f9;
+  --astrix-muted:     #94a3b8;
+  --astrix-danger:    #ef4444;
+  --astrix-success:   #22c55e;
+  --astrix-warning:   #f59e0b;
+  --astrix-glow:      0 0 20px rgba(84, 218, 244, 0.25);
+  --astrix-glow-btn:  0 0 15px rgba(37, 99, 235, 0.5);
+  --astrix-radius:    12px;
+  --astrix-radius-sm: 8px;
+  --astrix-transition: all 0.3s ease;
+}
+
+/* ─── Global Reset & Base ───────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Poppins', sans-serif !important;
+  background-color: var(--astrix-bg) !important;
+  color: var(--astrix-text) !important;
+  background-image:
+    radial-gradient(at 80% 0%, hsla(189,100%,56%,0.10) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(220,100%,60%,0.08) 0px, transparent 50%) !important;
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--astrix-bg2); }
+::-webkit-scrollbar-thumb {
+  background: rgba(84, 218, 244, 0.3);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--astrix-cyan); }
+
+/* ─── Navigation / Sidebar ──────────────────────────────── */
+/* Main top navigation */
+nav, .navigation-bar, [class*="NavigationBar"], [class*="nav-"] {
+  background: rgba(13, 21, 38, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+  box-shadow: 0 1px 0 rgba(84, 218, 244, 0.08) !important;
+}
+
+/* Sidebar */
+[class*="Sidebar"], [class*="sidebar"], aside {
+  background: var(--astrix-bg2) !important;
+  border-right: 1px solid var(--astrix-border) !important;
+}
+
+/* Nav links */
+[class*="NavigationBar"] a,
+[class*="navigation"] a,
+nav a {
+  color: var(--astrix-muted) !important;
+  transition: var(--astrix-transition) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  position: relative;
+}
+
+[class*="NavigationBar"] a:hover,
+[class*="navigation"] a:hover,
+nav a:hover {
+  color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.08) !important;
+}
+
+/* Active nav link */
+[class*="active"] > a,
+a[class*="active"],
+[class*="NavigationBar"] a[aria-current],
+[class*="navigation"] a[class*="active"] {
+  color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.1) !important;
+}
+
+/* ─── Logo / Branding ───────────────────────────────────── */
+[class*="logo"], [class*="Logo"] {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* ─── Main Content Area ─────────────────────────────────── */
+main, [class*="ContentContainer"], [class*="content-container"],
+#app > div > div[class] {
+  background: transparent !important;
+}
+
+/* ─── Cards & Panels ────────────────────────────────────── */
+[class*="ContentBox"],
+[class*="content-box"],
+[class*="Box"],
+[class*="Panel"],
+[class*="Card"],
+.card,
+div[class*="tw-bg-"] {
+  background: rgba(15, 23, 42, 0.7) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  transition: var(--astrix-transition) !important;
+}
+
+/* Server card hover effect */
+[class*="ServerRow"],
+[class*="server-row"],
+[class*="ServerEntry"] {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  transition: var(--astrix-transition) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+[class*="ServerRow"]:hover,
+[class*="ServerEntry"]:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  box-shadow: var(--astrix-glow) !important;
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+/* Primary / Blue */
+button[class*="primary"],
+[class*="btn-primary"],
+button[type="submit"],
+input[type="submit"],
+[class*="Button"][class*="primary"],
+[class*="button"][class*="primary"] {
+  background: var(--astrix-blue) !important;
+  border-color: var(--astrix-blue) !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  box-shadow: var(--astrix-glow-btn) !important;
+  transition: var(--astrix-transition) !important;
+}
+
+button[class*="primary"]:hover,
+[class*="btn-primary"]:hover,
+button[type="submit"]:hover,
+[class*="Button"][class*="primary"]:hover {
+  background: #1d4ed8 !important;
+  box-shadow: 0 0 25px rgba(37, 99, 235, 0.7) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Secondary */
+button[class*="secondary"],
+[class*="btn-secondary"] {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  transition: var(--astrix-transition) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+button[class*="secondary"]:hover {
+  background: rgba(84, 218, 244, 0.08) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+/* Danger */
+button[class*="danger"],
+[class*="btn-danger"] {
+  background: var(--astrix-danger) !important;
+  border-color: var(--astrix-danger) !important;
+  color: #fff !important;
+  border-radius: var(--astrix-radius-sm) !important;
+}
+
+/* ─── Forms / Inputs ────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+textarea,
+select {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: var(--astrix-transition) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--astrix-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(84, 218, 244, 0.15) !important;
+  background: rgba(84, 218, 244, 0.04) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--astrix-muted) !important;
+}
+
+/* Label */
+label {
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* ─── Tables ─────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: rgba(84, 218, 244, 0.06) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+}
+
+thead th {
+  color: var(--astrix-cyan) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  padding: 12px 16px !important;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--astrix-border) !important;
+  transition: var(--astrix-transition) !important;
+}
+
+tbody tr:hover {
+  background: rgba(84, 218, 244, 0.04) !important;
+}
+
+tbody td {
+  color: var(--astrix-text) !important;
+  padding: 12px 16px !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* ─── Badges / Pills ─────────────────────────────────────── */
+[class*="Badge"],
+[class*="badge"],
+[class*="Pill"],
+[class*="pill"],
+[class*="Tag"],
+[class*="status"] {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border-radius: 99px !important;
+  padding: 3px 10px !important;
+}
+
+/* Status colors */
+[class*="online"], [class*="running"], [class*="active"],
+[class*="Online"], [class*="Running"], [class*="Active"] {
+  background: rgba(34, 197, 94, 0.15) !important;
+  color: var(--astrix-success) !important;
+  border: 1px solid rgba(34, 197, 94, 0.3) !important;
+}
+
+[class*="offline"], [class*="stopped"], [class*="Offline"],
+[class*="Stopped"] {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: var(--astrix-danger) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+[class*="starting"], [class*="stopping"], [class*="installing"],
+[class*="Starting"], [class*="Stopping"] {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: var(--astrix-warning) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+/* ─── Progress / Resource Bars ────────────────────────────── */
+[class*="ProgressBar"],
+[class*="progress-bar"],
+progress,
+[role="progressbar"] {
+  background: rgba(255,255,255,0.05) !important;
+  border-radius: 99px !important;
+  overflow: hidden !important;
+  height: 6px !important;
+}
+
+[class*="ProgressBar"] > div,
+[class*="progress-bar"] > div,
+[class*="progress"] > div {
+  background: linear-gradient(90deg, var(--astrix-cyan), var(--astrix-cyan2)) !important;
+  border-radius: 99px !important;
+  box-shadow: 0 0 8px rgba(84, 218, 244, 0.4) !important;
+  transition: width 0.6s ease !important;
+}
+
+/* ─── Console / Terminal ────────────────────────────────── */
+[class*="Console"],
+[class*="console"],
+[class*="terminal"],
+[class*="Terminal"],
+pre, code {
+  background: #060d1a !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: #a5f3fc !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace !important;
+  border-radius: var(--astrix-radius) !important;
+}
+
+/* Console text colors */
+[class*="Console"] span[class*="error"],
+[class*="terminal"] .error { color: #f87171 !important; }
+[class*="Console"] span[class*="warn"],
+[class*="terminal"] .warn { color: #fbbf24 !important; }
+[class*="Console"] span[class*="info"],
+[class*="terminal"] .info { color: var(--astrix-cyan) !important; }
+
+/* ─── Modals ─────────────────────────────────────────────── */
+[class*="Modal"],
+[class*="modal"],
+[class*="Dialog"],
+[role="dialog"] {
+  background: var(--astrix-bg) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6), var(--astrix-glow) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* Modal backdrop */
+[class*="overlay"],
+[class*="Overlay"],
+[class*="backdrop"],
+[class*="Backdrop"] {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ─── Tabs ─────────────────────────────────────────────── */
+[class*="Tab"],
+[class*="tab"],
+[role="tab"] {
+  color: var(--astrix-muted) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+  transition: var(--astrix-transition) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+}
+
+[class*="Tab"]:hover,
+[role="tab"]:hover {
+  color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.08) !important;
+}
+
+[class*="Tab"][class*="active"],
+[class*="tab--active"],
+[role="tab"][aria-selected="true"] {
+  color: var(--astrix-cyan) !important;
+  border-bottom-color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.1) !important;
+}
+
+/* ─── Alerts / Notifications ────────────────────────────── */
+[class*="Alert"],
+[class*="alert"],
+[class*="Flash"],
+[class*="flash"],
+[class*="notification"],
+[class*="Notification"] {
+  border-radius: var(--astrix-radius-sm) !important;
+  border: 1px solid var(--astrix-border) !important;
+  backdrop-filter: blur(10px) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+[class*="alert-success"], [class*="Alert"][class*="success"] {
+  background: rgba(34, 197, 94, 0.1) !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+  color: #86efac !important;
+}
+
+[class*="alert-danger"], [class*="Alert"][class*="danger"],
+[class*="alert-error"] {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #fca5a5 !important;
+}
+
+[class*="alert-warning"], [class*="Alert"][class*="warning"] {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fde68a !important;
+}
+
+[class*="alert-info"], [class*="Alert"][class*="info"] {
+  background: rgba(84, 218, 244, 0.1) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+/* ─── Typography ────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--astrix-text) !important;
+}
+
+p, span, div {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+a {
+  color: var(--astrix-cyan) !important;
+  text-decoration: none !important;
+  transition: var(--astrix-transition) !important;
+}
+
+a:hover {
+  color: var(--astrix-cyan2) !important;
+}
+
+/* Gradient text for headings/titles */
+[class*="PageTitle"],
+[class*="page-title"] {
+  background: linear-gradient(90deg, var(--astrix-cyan), var(--astrix-cyan2)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* ─── File Manager ──────────────────────────────────────── */
+[class*="FileRow"],
+[class*="file-row"] {
+  border-bottom: 1px solid var(--astrix-border) !important;
+  transition: var(--astrix-transition) !important;
+}
+
+[class*="FileRow"]:hover {
+  background: rgba(84, 218, 244, 0.04) !important;
+}
+
+[class*="FileManagerBreadcrumbs"],
+[class*="breadcrumb"],
+[class*="Breadcrumb"] {
+  background: rgba(15, 23, 42, 0.5) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  padding: 8px 12px !important;
+}
+
+/* ─── Tooltips ──────────────────────────────────────────── */
+[class*="Tooltip"],
+[class*="tooltip"] {
+  background: var(--astrix-bg2) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.8rem !important;
+}
+
+/* ─── Checkbox & Toggle ─────────────────────────────────── */
+input[type="checkbox"] {
+  accent-color: var(--astrix-cyan) !important;
+}
+
+/* Toggle switch */
+[class*="Switch"],
+[class*="switch"],
+[class*="Toggle"],
+[class*="toggle"] {
+  transition: var(--astrix-transition) !important;
+}
+
+/* ─── Code Editor ───────────────────────────────────────── */
+[class*="Editor"],
+[class*="editor"],
+.CodeMirror,
+.cm-editor {
+  background: #060d1a !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  color: #e2e8f0 !important;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
+
+/* ─── Statistics / Graph cards ──────────────────────────── */
+[class*="StatBlock"],
+[class*="stat-block"],
+[class*="StatsContainer"] > div {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  padding: 20px !important;
+  transition: var(--astrix-transition) !important;
+}
+
+[class*="StatBlock"]:hover,
+[class*="stat-block"]:hover {
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  box-shadow: var(--astrix-glow) !important;
+}
+
+/* ─── Subnavigation (inside pages) ─────────────────────── */
+[class*="SubNavigation"],
+[class*="sub-navigation"],
+[class*="SubNav"] {
+  background: rgba(13, 21, 38, 0.9) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+}
+
+/* ─── Loading spinner ────────────────────────────────────── */
+[class*="Spinner"],
+[class*="spinner"],
+[class*="loading"] {
+  color: var(--astrix-cyan) !important;
+  border-top-color: var(--astrix-cyan) !important;
+}
+
+/* ─── Admin panel specific overrides ────────────────────── */
+.navbar-default {
+  background: rgba(13, 21, 38, 0.95) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.navbar-default .navbar-brand,
+.navbar-default .navbar-nav > li > a {
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > .active > a {
+  color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.08) !important;
+}
+
+.sidebar-wrapper,
+.sidebar {
+  background: var(--astrix-bg2) !important;
+  border-right: 1px solid var(--astrix-border) !important;
+}
+
+.sidebar .nav-link,
+.sidebar a {
+  color: var(--astrix-muted) !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: var(--astrix-transition) !important;
+}
+
+.sidebar .nav-link:hover,
+.sidebar a:hover,
+.sidebar .active a {
+  color: var(--astrix-cyan) !important;
+  background: rgba(84, 218, 244, 0.08) !important;
+}
+
+.content-wrapper,
+.container-fluid {
+  background: transparent !important;
+}
+
+.box, .panel {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  box-shadow: none !important;
+}
+
+.box-header {
+  background: rgba(84, 218, 244, 0.06) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+  border-radius: var(--astrix-radius) var(--astrix-radius) 0 0 !important;
+}
+
+.box-header .box-title {
+  color: var(--astrix-cyan) !important;
+  font-weight: 600 !important;
+}
+
+/* Admin tables */
+.table > thead > tr > th {
+  background: rgba(84, 218, 244, 0.06) !important;
+  color: var(--astrix-cyan) !important;
+  border-bottom: 1px solid var(--astrix-border) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+}
+
+.table > tbody > tr > td {
+  border-top: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+  background: transparent !important;
+}
+
+.table-hover > tbody > tr:hover > td {
+  background: rgba(84, 218, 244, 0.04) !important;
+}
+
+/* Admin form controls */
+.form-control {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.form-control:focus {
+  border-color: var(--astrix-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(84, 218, 244, 0.15) !important;
+  background: rgba(84, 218, 244, 0.04) !important;
+  color: var(--astrix-text) !important;
+}
+
+.form-group label {
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* Admin buttons */
+.btn-primary {
+  background-color: var(--astrix-blue) !important;
+  border-color: var(--astrix-blue) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  box-shadow: var(--astrix-glow-btn) !important;
+  transition: var(--astrix-transition) !important;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 25px rgba(37, 99, 235, 0.6) !important;
+}
+
+.btn-default {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-text) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: var(--astrix-transition) !important;
+}
+
+.btn-default:hover {
+  background: rgba(84, 218, 244, 0.08) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+.btn-success {
+  background-color: #15803d !important;
+  border-color: #15803d !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.btn-danger {
+  background-color: var(--astrix-danger) !important;
+  border-color: var(--astrix-danger) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Admin callout/alerts */
+.callout, .alert {
+  border-radius: var(--astrix-radius-sm) !important;
+  font-family: 'Poppins', sans-serif !important;
+  border: 1px solid var(--astrix-border) !important;
+}
+
+.callout-info, .alert-info {
+  background: rgba(84, 218, 244, 0.1) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+.callout-success, .alert-success {
+  background: rgba(34, 197, 94, 0.1) !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+  color: #86efac !important;
+}
+
+.callout-danger, .alert-danger {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #fca5a5 !important;
+}
+
+.callout-warning, .alert-warning {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fde68a !important;
+}
+
+/* ─── Pagination ─────────────────────────────────────────── */
+.pagination > li > a,
+.pagination > li > span {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid var(--astrix-border) !important;
+  color: var(--astrix-muted) !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: var(--astrix-transition) !important;
+}
+
+.pagination > li > a:hover {
+  background: rgba(84, 218, 244, 0.1) !important;
+  border-color: rgba(84, 218, 244, 0.3) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+.pagination > .active > a,
+.pagination > .active > span {
+  background: var(--astrix-blue) !important;
+  border-color: var(--astrix-blue) !important;
+  color: #fff !important;
+}
+
+/* ─── Dropdown menus ─────────────────────────────────────── */
+.dropdown-menu {
+  background: var(--astrix-bg2) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius-sm) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+}
+
+.dropdown-menu > li > a {
+  color: var(--astrix-text) !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: var(--astrix-transition) !important;
+}
+
+.dropdown-menu > li > a:hover {
+  background: rgba(84, 218, 244, 0.08) !important;
+  color: var(--astrix-cyan) !important;
+}
+
+.dropdown-divider, .divider {
+  border-color: var(--astrix-border) !important;
+}
+
+/* ─── Login page ─────────────────────────────────────────── */
+[class*="LoginBox"],
+[class*="login-box"],
+[class*="LoginContainer"],
+.login-box {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid var(--astrix-border) !important;
+  border-radius: var(--astrix-radius) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), var(--astrix-glow) !important;
+}
+
+.login-box-body {
+  background: transparent !important;
+}
+
+/* ─── Header / Page header ──────────────────────────────── */
+[class*="PageContentBlock"],
+[class*="page-content"] {
+  background: transparent !important;
+}
+
+/* ─── Custom glow animation ─────────────────────────────── */
+@keyframes astrix-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(84, 218, 244, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(84, 218, 244, 0.5); }
+}
+
+/* ─── Misc UI elements ───────────────────────────────────── */
+hr, .separator {
+  border-color: var(--astrix-border) !important;
+}
+
+[class*="ErrorContainer"],
+[class*="error-container"] {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+  border-radius: var(--astrix-radius) !important;
+  color: #fca5a5 !important;
+}
+
+/* ─── Xterm / WebSocket terminal ────────────────────────── */
+.xterm {
+  background: #060d1a !important;
+  padding: 12px !important;
+}
+
+.xterm-viewport {
+  background: #060d1a !important;
+}
